@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aikatsu Store | Thế Giới Thẻ Bài</title>
+    <link rel="stylesheet" href="CSS/Style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>AIKATSU <span class="highlight">STORE</span></h1>
+        <p>Hành trình trở thành thần tượng tỏa sáng</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#" class="active">Trang chủ</a></li>
+            <li><a href="#">Sản phẩm</a></li>
+            <li><a href="#">Bộ sưu tập</a></li>
+            <li><a href="#">Liên hệ</a></li>
+        </ul>
+    </nav>
+
+    <main class="product-list">
+        <div class="product-card">
+            <div class="badge">Hot</div>
+            <img src="https://cf.shopee.vn/file/sg-11134202-7rfh2-m4akbvmhvpf8b9" alt="The Aikatsu">
+            <div class="card-info">
+                <h2>Thẻ Aikatsu Premium</h2>
+                <div class="price">300.000đ</div>
+                <div class="button-group">
+                    <button class="btn-cart">Thêm vào giỏ</button>
+                    <button class="btn-buy-now">Mua ngay</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://cf.shopee.vn/file/3eea5fd5ef960ed504957c420bbb6639_tn" alt="The Aikatsu">
+            <div class="card-info">
+                <h2>Thẻ Aikatsu Cute</h2>
+                <div class="price">150.000đ</div>
+                <div class="button-group">
+                    <button class="btn-cart">Thêm vào giỏ</button>
+                    <button class="btn-buy-now">Mua ngay</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://pbs.twimg.com/media/B9P2x8qCMAEdEv9.jpg" alt="The Aikatsu">
+            <div class="card-info">
+                <h2>Thẻ Aikatsu Cool</h2>
+                <div class="price">200.000đ</div>
+                <div class="button-group">
+                    <button class="btn-cart">Thêm vào giỏ</button>
+                    <button class="btn-buy-now">Mua ngay</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQw1GymZ0RgnDILkqAf3KaiSnQVkdQuvqpZh1xQ7WVuVnJ3ySiIF_PCVnt_zC5L7VmGmJY&usqp=CAU" alt="The Aikatsu">
+            <div class="card-info">
+                <h2>Phụ kiện Aikatsu</h2>
+                <div class="price">100.000đ</div>
+                <div class="button-group">
+                    <button class="btn-cart">Thêm vào giỏ</button>
+                    <button class="btn-buy-now">Mua ngay</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <aside class="sidebar">
+        <div class="widget">
+            <h3>Danh mục</h3>
+            <ul>
+                <li><a href="#">Thẻ hiếm (PR)</a></li>
+                <li><a href="#">Thẻ thường (N)</a></li>
+                <li><a href="#">Phụ kiện (ACC)</a></li>
+            </ul>
+        </div>
+        <div class="widget social">
+            <h3>Theo dõi ngay</h3>
+            <div class="social-links">
+                <a href="#" class="fb">Facebook</a>
+                <a href="#" class="ig">Instagram</a>
+                <a href="#" class="X">X (Twitter)</a>
+            </div>
+        </div>
+    </aside>
+
+    <footer class="footer">
+        <div class="footer-col">
+            <h3>Về Aikatsu Store</h3>
+            <p>Nơi chắp cánh cho ước mơ thần tượng.</p>
+        </div>
+        <div class="footer-col">
+            <h3>Hỗ trợ</h3>
+            <p>Hotline: 1900 1234</p>
+        </div>
+        <div class="footer-col">
+            <h3>Địa chỉ</h3>
+            <p>Quận 1, TP. Hồ Chí Minh</p>
+        </div>
+    </footer>
+</div>
+
+<div id="toast" class="toast">Đã thêm vào giỏ hàng! 💖</div>
+
+<div id="buy-modal" class="modal">
+    <div class="modal-content">
+        <h3>Xác nhận mua hàng</h3>
+        <p>Bạn có muốn thanh toán sản phẩm này ngay lập tức không?</p>
+        <div class="modal-buttons">
+            <button class="btn-confirm" onclick="location.reload()">Thanh toán</button>
+            <button class="btn-cancel" id="closeModal">Hủy</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const cartButtons = document.querySelectorAll('.btn-cart');
+    const buyNowButtons = document.querySelectorAll('.btn-buy-now');
+    const toast = document.getElementById('toast');
+    const modal = document.getElementById('buy-modal');
+    const closeModal = document.getElementById('closeModal');
+
+    // Hiện Toast khi thêm vào giỏ
+    cartButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        });
+    });
+
+    // Hiện Modal khi nhấn Mua ngay
+    buyNowButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            modal.style.display = 'flex';
+        });
+    });
+
+    // Đóng Modal
+    closeModal.onclick = () => modal.style.display = 'none';
+    window.onclick = (e) => { if(e.target == modal) modal.style.display = 'none'; }
+</script>
+
+</body>
+</html>
