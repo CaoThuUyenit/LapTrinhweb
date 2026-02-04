@@ -4,169 +4,198 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aikatsu Store | Thế Giới Thẻ Bài</title>
-    <link rel="stylesheet" href="CSS/Style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --aikatsu-pink: #ff69b4;
+        }
+        .highlight { color: var(--aikatsu-pink); }
+        .bg-pink { background-color: var(--aikatsu-pink); color: white; }
+        .btn-pink { background-color: var(--aikatsu-pink); color: white; border: none; }
+        .btn-pink:hover { background-color: #ff4da6; color: white; }
+        
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1060;
+        }
+    </style>
 </head>
-<body>
+<body class="bg-light">
 
-<div class="container">
-    <header>
-        <h1>AIKATSU <span class="highlight">STORE</span></h1>
-        <p>Hành trình trở thành thần tượng tỏa sáng</p>
-    </header>
-
-    <nav>
-        <ul>
-            <li><a href="#" class="active">Trang chủ</a></li>
-            <li><a href="#">Sản phẩm</a></li>
-            <li><a href="#">Bộ sưu tập</a></li>
-            <li><a href="#">Liên hệ</a></li>
-        </ul>
-    </nav>
-
-    <main class="product-list">
-        <div class="product-card">
-            <div class="badge">Hot</div>
-            <img src="https://cf.shopee.vn/file/sg-11134202-7rfh2-m4akbvmhvpf8b9" alt="The Aikatsu">
-            <div class="card-info">
-                <h2>Thẻ Aikatsu Premium</h2>
-                <div class="price">300.000đ</div>
-                <div class="button-group">
-                    <button class="btn-cart">Giỏ hàng</button>
-                    <button class="btn-buy-now">Mua ngay</button>
-                    <button class="btn-detail" onclick="openDetail('Thẻ Aikatsu Premium', '300.000đ', 'https://cf.shopee.vn/file/sg-11134202-7rfh2-m4akbvmhvpf8b9', 'Dòng thẻ Premium cực hiếm với thiết kế lộng lẫy, giúp tăng tối đa điểm Appeal.')">Chi tiết</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="product-card">
-            <img src="https://cf.shopee.vn/file/3eea5fd5ef960ed504957c420bbb6639_tn" alt="The Aikatsu">
-            <div class="card-info">
-                <h2>Thẻ Aikatsu Cute</h2>
-                <div class="price">150.000đ</div>
-                <div class="button-group">
-                    <button class="btn-cart">Giỏ hàng</button>
-                    <button class="btn-buy-now">Mua ngay</button>
-                    <button class="btn-detail" onclick="openDetail('Thẻ Aikatsu Cute', '150.000đ', 'https://cf.shopee.vn/file/3eea5fd5ef960ed504957c420bbb6639_tn', 'Phong cách nhẹ nhàng, đáng yêu dành cho các buổi biểu diễn trà chiều.')">Chi tiết</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="product-card">
-            <img src="https://pbs.twimg.com/media/B9P2x8qCMAEdEv9.jpg" alt="The Aikatsu">
-            <div class="card-info">
-                <h2>Thẻ Aikatsu Cool</h2>
-                <div class="price">200.000đ</div>
-                <div class="button-group">
-                    <button class="btn-cart">Giỏ hàng</button>
-                    <button class="btn-buy-now" onclick="muahang">Mua ngay</button>
-                    <button class="btn-detail" onclick="openDetail('Thẻ Aikatsu Cool', '200.000đ', 'https://pbs.twimg.com/media/B9P2x8qCMAEdEv9.jpg', 'Sắc sảo và cá tính, phù hợp cho những bài hát rock mạnh mẽ.')">Chi tiết</button>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <aside class="sidebar">
-        <div class="widget">
-            <h3>Danh mục</h3>
-            <ul>
-                <li><a href="#">Thẻ hiếm (PR)</a></li>
-                <li><a href="#">Thẻ thường (N)</a></li>
-                <li><a href="#">Phụ kiện (ACC)</a></li>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">AIKATSU <span class="highlight">STORE</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="#">Trang chủ</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Sản phẩm</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Bộ sưu tập</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Liên hệ</a></li>
             </ul>
         </div>
-        <div class="widget social">
-            <h3>Theo dõi ngay</h3>
-            <div class="social-links">
-                <a href="#" class="fb">Facebook</a>
-                <a href="#" class="ig">Instagram</a>
-                <a href="#" class="X">X (Twitter)</a>
+    </div>
+</nav>
+
+<header class="bg-white py-5 text-center border-bottom">
+    <div class="container">
+        <h1 class="display-4 fw-bold">AIKATSU <span class="highlight">STORE</span></h1>
+        <p class="lead text-muted">Hành trình trở thành thần tượng tỏa sáng</p>
+    </div>
+</header>
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-9">
+            <div class="row g-4">
+                <div class="col-md-6 col-xl-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <span class="badge bg-pink position-absolute m-2 top-0 start-0">Hot</span>
+                        <img src="https://cf.shopee.vn/file/sg-11134202-7rfh2-m4akbvmhvpf8b9" class="card-img-top p-3" alt="Premium">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Thẻ Aikatsu Premium</h5>
+                            <p class="text-danger fw-bold fs-5">300.000đ</p>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-outline-secondary btn-sm btn-cart">Giỏ hàng</button>
+                                <button class="btn btn-pink btn-sm btn-buy-now">Mua ngay</button>
+                                <button class="btn btn-light btn-sm" onclick="openDetail('Thẻ Aikatsu Premium', '300.000đ', 'https://cf.shopee.vn/file/sg-11134202-7rfh2-m4akbvmhvpf8b9', 'Dòng thẻ Premium cực hiếm với thiết kế lộng lẫy, giúp tăng tối đa điểm Appeal.')">Chi tiết</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <img src="https://cf.shopee.vn/file/3eea5fd5ef960ed504957c420bbb6639_tn" class="card-img-top p-3" alt="Cute">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Thẻ Aikatsu Cute</h5>
+                            <p class="text-danger fw-bold fs-5">150.000đ</p>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-outline-secondary btn-sm btn-cart">Giỏ hàng</button>
+                                <button class="btn btn-pink btn-sm btn-buy-now">Mua ngay</button>
+                                <button class="btn btn-light btn-sm" onclick="openDetail('Thẻ Aikatsu Cute', '150.000đ', 'https://cf.shopee.vn/file/3eea5fd5ef960ed504957c420bbb6639_tn', 'Phong cách nhẹ nhàng, đáng yêu.')">Chi tiết</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <img src="https://pbs.twimg.com/media/B9P2x8qCMAEdEv9.jpg" class="card-img-top p-3" alt="Cool">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Thẻ Aikatsu Cool</h5>
+                            <p class="text-danger fw-bold fs-5">200.000đ</p>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-outline-secondary btn-sm btn-cart">Giỏ hàng</button>
+                                <button class="btn btn-pink btn-sm btn-buy-now">Mua ngay</button>
+                                <button class="btn btn-light btn-sm" onclick="openDetail('Thẻ Aikatsu Cool', '200.000đ', 'https://pbs.twimg.com/media/B9P2x8qCMAEdEv9.jpg', 'Sắc sảo và cá tính.')">Chi tiết</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-    </aside>
 
-    <footer class="footer">
-        <div class="footer-col"><h3>Về Aikatsu Store</h3></div>
-        <div class="footer-col"><h3>Hỗ trợ</h3><p>1900 1234</p></div>
-        <div class="footer-col"><h3>Địa chỉ</h3><p>Quận 1, TP. HCM</p></div>
-    </footer>
+        <aside class="col-lg-3 mt-4 mt-lg-0">
+            <div class="list-group mb-4 shadow-sm">
+                <div class="list-group-item bg-dark text-white fw-bold">Danh mục</div>
+                <a href="#" class="list-group-item list-group-item-action">Thẻ hiếm (PR)</a>
+                <a href="#" class="list-group-item list-group-item-action">Thẻ thường (N)</a>
+                <a href="#" class="list-group-item list-group-item-action">Phụ kiện (ACC)</a>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white fw-bold">Theo dõi ngay</div>
+                <div class="card-body">
+                    <div class="d-flex flex-column gap-2">
+                        <a href="#" class="btn btn-sm btn-primary">Facebook</a>
+                        <a href="#" class="btn btn-sm btn-danger">Instagram</a>
+                        <a href="#" class="btn btn-sm btn-info text-white">X (Twitter)</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
 </div>
 
-<div id="toast" class="toast">Đã thêm vào giỏ hàng! 💖</div>
+<footer class="bg-dark text-white py-5 mt-5">
+    <div class="container">
+        <div class="row g-4 text-center text-md-start">
+            <div class="col-md-4">
+                <h5 class="highlight fw-bold">Về Aikatsu Store</h5>
+                <p class="small text-secondary">Nơi cung cấp thẻ bài Aikatsu chính hãng cho cộng đồng thần tượng.</p>
+            </div>
+            <div class="col-md-4 text-md-center">
+                <h5>Hỗ trợ</h5>
+                <p class="mb-0">Hotline: 1900 1234</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <h5>Địa chỉ</h5>
+                <p class="mb-0 text-secondary">Quận 1, TP. HCM</p>
+            </div>
+        </div>
+    </div>
+</footer>
 
-<div id="buy-modal" class="modal">
-    <div class="modal-content">
-        <h3>Xác nhận mua hàng</h3>
-        <p>Bạn có muốn thanh toán ngay không?</p>
-        <div class="modal-buttons">
-            <button class="btn-confirm" onclick="location.reload()">Thanh toán</button>
-            <button class="btn-cancel" onclick="closeBuyModal()">Hủy</button>
+<div class="toast-container">
+    <div id="liveToast" class="toast align-items-center text-white bg-success border-0" role="alert">
+        <div class="d-flex">
+            <div class="toast-body">Đã thêm vào giỏ hàng thành công!</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
         </div>
     </div>
 </div>
 
-<div id="detail-modal" class="modal">
-    <div class="modal-content detail-content">
-        <span class="close-detail" onclick="closeDetail()">&times;</span>
-        <div class="detail-grid">
-            <div class="detail-img">
-                <img id="modal-img" src="" alt="">
+<div class="modal fade" id="buyModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold">Xác nhận mua hàng</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <div class="detail-info">
-                <h2 id="modal-title"></h2>
-                <p class="detail-price" id="modal-price"></p>
-                <hr>
-                <p id="modal-desc"></p>
-                <div class="button-group" style="margin-top: 20px;">
-                    <button class="btn-cart">Thêm vào giỏ</button>
-                    <button class="btn-buy-now">Mua ngay</button>
+            <div class="modal-body py-4">
+                Bạn có chắc chắn muốn thực hiện thanh toán ngay bây giờ không?
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-pink" onclick="location.reload()">Thanh toán</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="detailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body p-0">
+                <div class="row g-0">
+                    <div class="col-md-5">
+                        <img id="modal-img" src="" class="img-fluid rounded-start w-100 h-100" style="object-fit: cover;">
+                    </div>
+                    <div class="col-md-7 p-4">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h2 id="modal-title" class="fw-bold"></h2>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <h4 id="modal-price" class="text-danger mt-2"></h4>
+                        <hr>
+                        <p id="modal-desc" class="text-muted"></p>
+                        <div class="d-flex gap-2 mt-4">
+                            <button class="btn btn-outline-dark btn-cart flex-fill">Thêm vào giỏ</button>
+                            <button class="btn btn-pink btn-buy-now flex-fill">Mua ngay</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<script>
-    const toast = document.getElementById('toast');
-    const buyModal = document.getElementById('buy-modal');
-    const detailModal = document.getElementById('detail-modal');
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-    // 1. Xử lý sự kiện click chung cho toàn trang
-    document.addEventListener('click', function(e) {
-        // Nếu bấm vào nút Giỏ hàng
-        if (e.target.classList.contains('btn-cart')) {
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 3000);
-        }
-        
-        // Nếu bấm vào nút Mua ngay (ở cả trang chính và trong modal chi tiết)
-        if (e.target.classList.contains('btn-buy-now')) {
-            buyModal.style.display = 'flex';
-        }
-    });
-
-    // 2. Xử lý Xem chi tiết 
-    function openDetail(title, price, img, desc) {
-        document.getElementById('modal-title').innerText = title;
-        document.getElementById('modal-price').innerText = price;
-        document.getElementById('modal-img').src = img;
-        document.getElementById('modal-desc').innerText = desc;
-        detailModal.style.display = 'flex';
-    }
-
-    // 3. Các hàm đóng Modal
-    function closeDetail() { 
-        detailModal.style.display = 'none'; 
-    }
-    
-    function closeBuyModal() { 
-        buyModal.style.display = 'none'; 
-    }
-
-    // 4. Đóng khi click ra vùng ngoài Modal
-    window.onclick = function(e) {
-        if (e.target == detailModal) closeDetail();
-        if (e.target == buyModal) closeBuyModal();
-    }
-</script>
 </body>
 </html>
