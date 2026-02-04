@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -58,7 +58,7 @@
                 <div class="price">200.000đ</div>
                 <div class="button-group">
                     <button class="btn-cart">Giỏ hàng</button>
-                    <button class="btn-buy-now">Mua ngay</button>
+                    <button class="btn-buy-now" onclick="muahang">Mua ngay</button>
                     <button class="btn-detail" onclick="openDetail('Thẻ Aikatsu Cool', '200.000đ', 'https://pbs.twimg.com/media/B9P2x8qCMAEdEv9.jpg', 'Sắc sảo và cá tính, phù hợp cho những bài hát rock mạnh mẽ.')">Chi tiết</button>
                 </div>
             </div>
@@ -130,19 +130,21 @@
     const buyModal = document.getElementById('buy-modal');
     const detailModal = document.getElementById('detail-modal');
 
-    // 1. Xử lý Thêm vào giỏ (Dùng chung cho cả trang chính và modal)
+    // 1. Xử lý sự kiện click chung cho toàn trang
     document.addEventListener('click', function(e) {
+        // Nếu bấm vào nút Giỏ hàng
         if (e.target.classList.contains('btn-cart')) {
             toast.classList.add('show');
             setTimeout(() => toast.classList.remove('show'), 3000);
         }
         
+        // Nếu bấm vào nút Mua ngay (ở cả trang chính và trong modal chi tiết)
         if (e.target.classList.contains('btn-buy-now')) {
             buyModal.style.display = 'flex';
         }
     });
 
-    // 2. Xử lý Xem chi tiết
+    // 2. Xử lý Xem chi tiết 
     function openDetail(title, price, img, desc) {
         document.getElementById('modal-title').innerText = title;
         document.getElementById('modal-price').innerText = price;
@@ -151,10 +153,16 @@
         detailModal.style.display = 'flex';
     }
 
-    function closeDetail() { detailModal.style.display = 'none'; }
-    function closeBuyModal() { buyModal.style.display = 'none'; }
+    // 3. Các hàm đóng Modal
+    function closeDetail() { 
+        detailModal.style.display = 'none'; 
+    }
+    
+    function closeBuyModal() { 
+        buyModal.style.display = 'none'; 
+    }
 
-    // 3. Đóng khi click ra ngoài
+    // 4. Đóng khi click ra vùng ngoài Modal
     window.onclick = function(e) {
         if (e.target == detailModal) closeDetail();
         if (e.target == buyModal) closeBuyModal();
